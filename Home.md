@@ -12,4 +12,4 @@ AAA_Highscore is **free/open-source** so you can do what you want with this code
 3. Create a static linkage library with the proyect
 4. Test the library writing some highscores
 
-API
+[API](https://github.com/Aleman5/AAA_Highscore/wiki/API)
