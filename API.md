@@ -91,3 +91,5 @@
     {
 	    return tam;
     }
+
+[Home](https://github.com/Aleman5/AAA_Highscore/wiki/Home)
