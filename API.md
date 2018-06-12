@@ -19,7 +19,11 @@
 // Destructor
 >     AAA_Highscore::~AAA_Highscore()
 >     {
-> 	    AAA_Highscore::clearScores();
+> 	    for (int i = 0; i < tam; i++)
+> 	    {
+> 		    scores[i].name = "";
+> 		    scores[i].score = 0;
+> 	    }
 >     }
 
 // Addscore
@@ -35,15 +39,21 @@
 > 				    if (score >= scores[i].score)
 > 				    {
 > 					    Score temp = scores[i];
+> 					    Score temp2;
 > 					    scores[i].name = name;
 > 					    scores[i].score = score;
-> 					    if(i != tam)
-> 						    scores[i + 1] = temp;
-> 					    while (i < tam)
+> 					    if (i < tam - 1)
 > 					    {
-> 						    temp = scores[i];
-> 						    scores[i] = scores[i + 1];
+> 					    	    if (i < tam - 2)
+> 						 	    temp2 = scores[i + 1];
 > 						    scores[i + 1] = temp;
+> 					    }
+> 					    i += 2;
+> 					    while (i < tam - 1)
+> 					    {
+> 						    scores[i] = temp2;
+> 						    if (i < tam - 2)
+> 							    scores[i + 1] = temp;
 > 						    i++;
 > 					    }
 > 					    return true;
@@ -56,22 +66,27 @@
 > 				    if (score <= scores[i].score)
 > 				    {
 > 					    Score temp = scores[i];
+> 					    Score temp2;
 > 					    scores[i].name = name;
 > 					    scores[i].score = score;
-> 					    if(i != tam)
-> 						    scores[i + 1] = temp;
-> 					    while (i < tam)
+> 					    if (i < tam - 1)
 > 					    {
-> 						    temp = scores[i];
-> 						    scores[i] = scores[i + 1];
+> 						    if (i < tam - 2)
+> 						  	    temp2 = scores[i + 1];
 > 						    scores[i + 1] = temp;
+> 					    }
+> 					    i += 2;
+> 					    while (i < tam - 1)
+> 					    {
+> 						    scores[i] = temp2;
+> 						    if (i < tam - 2)
+> 							    scores[i + 1] = temp;
 > 						    i++;
 > 					    }
 > 					    return true;
 > 				    }
 > 			    }
-> 			    break;
-> 		    }
+> 		   }
 > 	    }
 > 	    return false;
 >     }
@@ -79,10 +94,22 @@
 // ClearScores
 >     void AAA_Highscore::clearScores()
 >     {
-> 	    for (int i = 0; i < tam; i++)
+> 	    switch (ar)
 > 	    {
-> 		    scores[i].name = " ";
-> 		    scores[i].score = 0;
+> 	    case maxToMin:
+> 		    for (int i = 0; i < tam; i++)
+> 		    {
+> 			    scores[i].name = " ";
+> 			    scores[i].score = 0;
+> 		    }
+> 		    break;
+> 	    case minToMax:
+> 		    for (int i = 0; i < tam; i++)
+> 		    {
+> 			    scores[i].name = " ";
+> 			    scores[i].score = 99999999;
+> 		    }
+> 		    break;
 > 	    }
 >     }
 
