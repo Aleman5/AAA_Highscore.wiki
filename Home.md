@@ -11,3 +11,5 @@ AAA_Highscore is **free/open-source** so you can do what you want with this code
 2. Include the folder into the proyect where you are working
 3. Create a static linkage library with the proyect
 4. Test the library writing some highscores
+
+API
